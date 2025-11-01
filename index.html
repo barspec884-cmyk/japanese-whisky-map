@@ -27,7 +27,6 @@ body {
   100% { background-color: #1a0a04 }
 }
 
-/* === Glass === */
 #glass {
   position: fixed;
   top: 55%;
@@ -39,35 +38,30 @@ body {
   pointer-events: none;
 }
 
-/* === Vertical Bar (scrollable with fade) === */
+/* === Vertical Bar (FIXED CSS HERE) === */
 #amberVerticalBar {
   position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
-  height: auto;
   max-height: 90vh;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
+  overflow-y: auto;
   z-index: 1002;
   border-radius: 0 20px 20px 0;
-  overflow-y: auto;
-  overflow-x: hidden;
   box-shadow: 6px 0 32px rgba(255,210,160,.3);
   transition: width .7s ease-in-out;
   cursor: pointer;
   scrollbar-width: thin;
   scrollbar-color: rgba(255,255,255,0.4) transparent;
 }
-
-/* scrollbar design */
 #amberVerticalBar::-webkit-scrollbar { width: 6px; }
 #amberVerticalBar::-webkit-scrollbar-thumb {
   background: rgba(255,255,255,0.4);
   border-radius: 3px;
 }
-
 /* fade top/bottom */
 #amberVerticalBar::before,
 #amberVerticalBar::after {
@@ -95,24 +89,31 @@ body {
   box-shadow: 8px 0 24px rgba(255,210,160,.35);
 }
 
-/* segment */
 #amberVerticalBar .segment {
   flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
+  /* ✨ NEW: バー全体へのクリックを有効にするため、中身のイベントを透過させる */
+  pointer-events: none; 
 }
+#amberVerticalBar.compact .segment {
+  /* compact時はバーが縮小されているため、内部要素のイベントを許可 (必要に応じて) */
+  pointer-events: auto;
+}
+
 #amberVerticalBar .segment span {
   font-size: 0.75rem;
   color: #fff;
-  text-align: center;
   line-height: 1.2;
   white-space: nowrap;
   mix-blend-mode: difference;
   text-shadow: 0 0 2px rgba(0,0,0,.4);
+  pointer-events: none; /* ✨ NEW: テキスト要素もイベントを透過させる */
 }
 
-/* === Camera Button === */
+/* === 省略（中略）=== */
+
 #cameraBtn {
   position: fixed;
   top: 20px;
@@ -132,7 +133,6 @@ body {
 }
 #cameraBtn:active { transform: translateX(-50%) scale(var(--btn-tap-scale)); }
 
-/* === Result Bar === */
 #resultBar {
   position: fixed;
   bottom: 0;
@@ -149,7 +149,6 @@ body {
 }
 .hidden { display: none !important; }
 
-/* === Video === */
 #video {
   position: fixed;
   inset: 0;
@@ -160,7 +159,6 @@ body {
   background: #000;
 }
 
-/* === Center Target (amber gradient + pulse) === */
 #target {
   position: fixed;
   top: 50%;
@@ -174,22 +172,20 @@ body {
   background: radial-gradient(circle at center,
     rgba(255,215,160,0.0) 40%,
     rgba(255,195,120,0.35) 70%,
-    rgba(255,175,80,0.55) 100%
-  );
+    rgba(255,175,80,0.55) 100%);
   box-shadow: 0 0 14px rgba(255,190,120,0.3);
-  backdrop-filter: blur(1px);
   opacity: 0;
   transition: opacity 1.2s ease, box-shadow 0.3s ease, transform 0.3s ease;
 }
 #target.active { opacity: 1; }
 #target.flash { animation: amberPulse 0.6s ease-out; }
 @keyframes amberPulse {
-  0%   { box-shadow: 0 0 20px rgba(255,220,150,0.9); transform: translate(-50%,-50%) scale(1.1); }
-  50%  { box-shadow: 0 0 28px rgba(255,230,170,0.8); transform: translate(-50%,-50%) scale(1.2); }
+  0% { box-shadow: 0 0 20px rgba(255,220,150,0.9); transform: translate(-50%,-50%) scale(1.1); }
+  50% { box-shadow: 0 0 28px rgba(255,230,170,0.8); transform: translate(-50%,-50%) scale(1.2); }
   100% { box-shadow: 0 0 14px rgba(255,190,120,0.3); transform: translate(-50%,-50%) scale(1); }
 }
 
-/* === Mobile Adjust === */
+/* === Mobile Adjust (省略) === */
 @media (max-width: 768px) {
   #amberVerticalBar { max-height: 80vh; width: 95vw; }
   #amberVerticalBar.compact { width: 90px; }
@@ -211,7 +207,6 @@ body {
 
 <body>
 <img id="glass" src="glass-white.png" alt="Glass">
-
 <video id="video" autoplay playsinline muted class="hidden"></video>
 <canvas id="canvas" class="hidden"></canvas>
 <div id="target"></div>
@@ -258,7 +253,6 @@ const amberPalette=[
   {name:"Gin Clear",jp:"ジン・クリア",hex:"#fffef5"},
   {name:"White Wine",jp:"白ワイン",hex:"#faf5e0"},
   {name:"Pale Straw",jp:"淡い麦わら色",hex:"#f9efb9"},
-
   {name:"Pale Gold",jp:"淡い金色",hex:"#f6e086"},
   {name:"Corn",jp:"トウモロコシ色",hex:"#f1c94e"},
   {name:"Yellow Gold",jp:"黄金色",hex:"#e4b22f"},
@@ -297,44 +291,13 @@ function stopCamera(){
   video.classList.add('hidden');
 }
 
-/* === 判定（CIEDE2000） === */
-function detectColor(){
-  if(!video.srcObject)return;
-  canvas.width=video.videoWidth||1;
-  canvas.height=video.videoHeight||1;
-  ctx.drawImage(video,0,0);
-  const d=ctx.getImageData(Math.floor(canvas.width/2),Math.floor(canvas.height/2),1,1).data;
-  const hex=rgbToHex(d[0],d[1],d[2]);
-  const nearest=getNearestAmberDE2000(hex);
-  result.innerHTML=`Detected Color: ${nearest.name} (${nearest.hex})<br><span style="font-size:1rem;opacity:.9;">判定結果：${nearest.jp}</span>`;
-  document.body.style.animation='none';
-  document.body.style.background=`radial-gradient(circle at center, ${nearest.hex} 0%, #120802 75%, #0a0402 100%)`;
-  target.classList.add("flash");
-  setTimeout(()=>target.classList.remove("flash"),600);
-  target.classList.remove("active");
-  stopCamera();
-  streaming=false;
-  cameraBtn.textContent="📷 再スタート";
-}
-
-/* === Utility === */
+/* === Utility (中略) === */
 function rgbToHex(r,g,b){return"#"+[r,g,b].map(x=>x.toString(16).padStart(2,"0")).join("");}
 function hexToRgb(hex){const v=hex.match(/\w\w/g).map(x=>parseInt(x,16));return{r:v[0],g:v[1],b:v[2]};}
+function rgbToLab(r,g,b){r/=255;g/=255;b/=255;r=(r>0.04045)?Math.pow((r+0.055)/1.055,2.4):r/12.92;g=(g>0.04045)?Math.pow((g+0.055)/1.055,2.4):g/12.92;b=(b>0.04045)?Math.pow((b+0.055)/1.055,2.4):b/12.92;const X=(r*0.4124+g*0.3576+b*0.1805)/0.95047;const Y=(r*0.2126+g*0.7152+b*0.0722)/1.00000;const Z=(r*0.0193+g*0.1192+b*0.9505)/1.08883;const f=t=>(t>0.008856)?Math.cbrt(t):(7.787*t)+(16/116);return {L:(116*f(Y))-16,a:500*(f(X)-f(Y)),b:200*(f(Y)-f(Z))};}
 
-/* RGB→Lab */
-function rgbToLab(r,g,b){
-  r/=255;g/=255;b/=255;
-  r=(r>0.04045)?Math.pow((r+0.055)/1.055,2.4):r/12.92;
-  g=(g>0.04045)?Math.pow((g+0.055)/1.055,2.4):g/12.92;
-  b=(b>0.04045)?Math.pow((b+0.055)/1.055,2.4):b/12.92;
-  const X=(r*0.4124+g*0.3576+b*0.1805)/0.95047;
-  const Y=(r*0.2126+g*0.7152+b*0.0722)/1.00000;
-  const Z=(r*0.0193+g*0.1192+b*0.9505)/1.08883;
-  const f=t=>(t>0.008856)?Math.cbrt(t):(7.787*t)+(16/116);
-  return {L:(116*f(Y))-16,a:500*(f(X)-f(Y)),b:200*(f(Y)-f(Z))};
-}
-
-function deltaE00(l1,l2){
+/* === CIEDE2000 判定 (中略) === */
+function deltaE00(l1, l2) {
   const avgL=(l1.L+l2.L)/2;
   const C1=Math.hypot(l1.a,l1.b),C2=Math.hypot(l2.a,l2.b);
   const avgC=(C1+C2)/2;
@@ -347,8 +310,7 @@ function deltaE00(l1,l2){
   let dhp=h2p-h1p;if(Math.abs(dhp)>180)dhp+=(dhp>0?-360:360);
   const dLp=l2.L-l1.L,dCp=C2p-C1p,dHp=2*Math.sqrt(C1p*C2p)*Math.sin((dhp/2)*Math.PI/180);
   const avgHp=(Math.abs(h1p-h2p)>180)?(h1p+h2p+360)/2:(h1p+h2p)/2;
-  const T=1-0.17*Math.cos((avgHp-30)*Math.PI/180)+0.24*Math.cos(2*avgHp*Math.PI/180)
-          +0.32*Math.cos((3*avgHp+6)*Math.PI/180)-0.20*Math.cos((4*avgHp-63)*Math.PI/180);
+  const T=1-0.17*Math.cos((avgHp-30)*Math.PI/180)+0.24*Math.cos(2*avgHp*Math.PI/180)+0.32*Math.cos((3*avgHp+6)*Math.PI/180)-0.20*Math.cos((4*avgHp-63)*Math.PI/180);
   const SL=1+((0.015*(avgL-50)**2)/Math.sqrt(20+(avgL-50)**2)),SC=1+0.045*avgCp,SH=1+0.015*avgCp*T;
   const deltaTheta=30*Math.exp(-((avgHp-275)/25)**2);
   const RC=2*Math.sqrt(Math.pow(avgCp,7)/(Math.pow(avgCp,7)+Math.pow(25,7)));
@@ -356,9 +318,9 @@ function deltaE00(l1,l2){
   return Math.sqrt((dLp/SL)**2+(dCp/SC)**2+(dHp/SH)**2+RT*(dCp/SC)*(dHp/SH));
 }
 
-function getNearestAmber(hex){
-  const s=hexToRgb(hex);
-  const sLab=rgbToLab(s.r,s.g,s.b);
+function getNearestAmberCIEDE2000(hex){
+  const sRgb=hexToRgb(hex);
+  const sLab=rgbToLab(sRgb.r,sRgb.g,sRgb.b);
   let best=amberPalette[0],bestDist=Infinity;
   for(const c of amberPalette){
     const t=hexToRgb(c.hex);
@@ -369,23 +331,26 @@ function getNearestAmber(hex){
   return best;
 }
 
-
-/* 最も近いAmber色（CIEDE2000） */
-function getNearestAmberDE2000(hex){
-  const sRgb=hexToRgb(hex);
-  const sLab=rgbToLab(sRgb.r,sRgb.g,sRgb.b);
-  let best=amberPalette[0];
-  let bestDist=Infinity;
-  amberPalette.forEach(c=>{
-    const t=hexToRgb(c.hex);
-    const tLab=rgbToLab(t.r,t.g,t.b);
-    const dE=deltaE00(sLab,tLab);
-    if(dE<bestDist){bestDist=dE;best=c;}
-  });
-  return best;
+/* === 判定 === */
+function detectColor(){
+  if(!video.srcObject)return;
+  canvas.width=video.videoWidth||1;
+  canvas.height=video.videoHeight||1;
+  ctx.drawImage(video,0,0);
+  const d=ctx.getImageData(Math.floor(canvas.width/2),Math.floor(canvas.height/2),1,1).data;
+  const hex=rgbToHex(d[0],d[1],d[2]);
+  const nearest=getNearestAmberCIEDE2000(hex);
+  result.innerHTML=`Detected Color: ${nearest.name} (${nearest.hex})<br><span style="font-size:1rem;opacity:.9;">判定結果：${nearest.jp}</span>`;
+  document.body.style.animation='none';
+  document.body.style.background=`radial-gradient(circle at center, ${nearest.hex} 0%, #120802 75%, #0a0402 100%)`;
+  target.classList.add("flash");
+  setTimeout(()=>target.classList.remove("flash"),600);
+  target.classList.remove("active");
+  stopCamera();streaming=false;
+  cameraBtn.textContent="📷 再スタート";
 }
 
-/* === Button Control === */
+/* === Button Control (FIXED JAVASCRIPT HERE) === */
 cameraBtn.addEventListener('click',async()=>{
   if(!streaming){
     bar.classList.add('compact');
@@ -400,9 +365,8 @@ cameraBtn.addEventListener('click',async()=>{
   }
 });
 
-/* === Tapでバー開閉 === */
+/* === Tapでバー開閉 (THIS IS WHAT MAKES IT MOVE) === */
 bar.addEventListener('click',()=>{bar.classList.toggle('compact');});
 </script>
-
 </body>
 </html>

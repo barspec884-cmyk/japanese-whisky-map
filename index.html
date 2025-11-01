@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>Whisky Coloring — Amber Palette</title>
+<style>
+:root { --btn-tap-scale: .96; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: 'Noto Sans JP', sans-serif;
+  color: #fff;
+  text-align: center;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #5a2b08 0%, #2b1a09 70%, #100502 100%);
+  animation: glowShift 24s ease-in-out infinite;
+  transition: background 3s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+@keyframes glowShift {
+  0%   { background-color: #1a0a04 }
+  25%  { background-color: #8c4b08 }
+  50%  { background-color: #e0a240 }
+  75%  { background-color: #9c3c06 }
+  100% { background-color: #1a0a04 }
+}
+
+/* === Glass === */
+#glass {
+  position: fixed;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 45%;
+  max-width: 200px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* === Vertical Bar === */
+#amberVerticalBar {
+  position: fixed;
+  top: -5px;
+  left: 0;
+  height: calc(100vh - 90px);
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 999;
+  border-radius: 0 20px 20px 0;
+  overflow: hidden;
+  box-shadow: 6px 0 32px rgba(255,210,160,.3);
+  transition: width .7s ease-in-out;
+  cursor: pointer;
+}
+#amberVerticalBar.compact {
+  width: 180px;
+  box-shadow: 8px 0 24px rgba(255,210,160,.35);
+}
+#amberVerticalBar .segment {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#amberVerticalBar .segment span {
+  font-size: 0.75rem;
+  color: #fff;
+  text-align: center;
+  line-height: 1.2;
+  white-space: nowrap;
+  mix-blend-mode: difference;
+  text-shadow: 0 0 2px rgba(0,0,0,.4);
+}
+
+/* === Buttons === */
+#cameraBtn {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(1.1rem,4vw,1.4rem);
+  padding: 14px 28px;
+  border: none;
+  border-radius: 40px;
+  background: linear-gradient(145deg,#d4a760,#b87900);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 0 14px rgba(255,204,102,.7);
+  cursor: pointer;
+  transition: .2s;
+  z-index: 1001;
+}
+#cameraBtn:active {
+  transform: translateX(-50%) scale(var(--btn-tap-scale));
+}
+
+/* === Result Bar === */
+#resultBar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(255,255,255,.25);
+  color: #fff;
+  font-weight: 600;
+  padding: 14px 0;
+  line-height: 1.4;
+  font-size: clamp(1.1rem,4vw,1.4rem);
+  z-index: 1000;
+  backdrop-filter: blur(6px);
+}
+.hidden { display: none !important; }
+
+/* === Video === */
+#video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  background: #000;
+}
+
+/* === Mobile Optimization === */
+@media (max-width: 768px) {
+  #amberVerticalBar { height: 84vh; }
+  #amberVerticalBar.compact { width: 90px; opacity: .7; }
+  #amberVerticalBar .segment span { font-size: .62rem; line-height: 1.1; }
+  #cameraBtn { top: 16px; }
+  #resultBar { font-size: 1rem; padding: 10px 0; }
+}
+</style>
+</head>
+<body>
+<img id="glass" src="glass-white.png" alt="Glass">
+
+<!-- === 21色バー（日英併記・固定） === -->
+<div id="amberVerticalBar">
+  <div class="segment" style="background:#fffef5;"><span>Gin Clear<br>ジン・クリア</span></div>
+  <div class="segment" style="background:#faf5e0;"><span>White Wine<br>白ワイン</span></div>
+  <div class="segment" style="background:#f9efb9;"><span>Pale Straw<br>淡い麦わら色</span></div>
+  <div class="segment" style="background:#f6e086;"><span>Pale Gold<br>淡い金色</span></div>
+  <div class="segment" style="background:#f1c94e;"><span>Corn<br>トウモロコシ色</span></div>
+  <div class="segment" style="background:#e4b22f;"><span>Yellow Gold<br>黄金色</span></div>
+  <div class="segment" style="background:#c79425;"><span>Old Gold<br>オールドゴールド</span></div>
+  <div class="segment" style="background:#a86b17;"><span>Amber<br>琥珀色</span></div>
+  <div class="segment" style="background:#94640f;"><span>Deep Gold<br>深い金色</span></div>
+  <div class="segment" style="background:#864b0a;"><span>Sherry<br>シェリー</span></div>
+  <div class="segment" style="background:#733b05;"><span>Deep Copper<br>深い銅色</span></div>
+  <div class="segment" style="background:#633306;"><span>Burnished<br>磨かれた色</span></div>
+  <div class="segment" style="background:#532907;"><span>Oloroso Sherry<br>オロロソシェリー</span></div>
+  <div class="segment" style="background:#452106;"><span>Chestnut Muscat<br>マスカット栗色</span></div>
+  <div class="segment" style="background:#391b05;"><span>Gold Brown<br>金茶色</span></div>
+  <div class="segment" style="background:#301505;"><span>Polished Mahogany<br>磨かれたマホガニー</span></div>
+  <div class="segment" style="background:#271104;"><span>Mahogany<br>マホガニー</span></div>
+  <div class="segment" style="background:#1f0d03;"><span>Brown Chocolate<br>茶色のチョコレート</span></div>
+  <div class="segment" style="background:#170903;"><span>Old Cask<br>古樽色</span></div>
+  <div class="segment" style="background:#0f0502;"><span>Brown Sherry<br>茶色のシェリー</span></div>
+  <div class="segment" style="background:#070200;"><span>Black<br>黒</span></div>
+</div>
+
+<!-- === Camera & Result === -->
+<video id="video" autoplay playsinline muted class="hidden"></video>
+<canvas id="canvas" class="hidden"></canvas>
+<button id="cameraBtn">📷 カメラ起動</button>
+<div id="resultBar">Detected Color: —<br><span style="font-size:1rem;opacity:.9;">判定結果：—</span></div>
+
+<script>
+const bar=document.getElementById('amberVerticalBar');
+const cameraBtn=document.getElementById('cameraBtn');
+const video=document.getElementById('video');
+const canvas=document.getElementById('canvas');
+const ctx=canvas.getContext('2d');
+const result=document.getElementById('resultBar');
+let streaming=false, stream=null;
+
+/* === Amber Palette 21 === */
+const amberPalette=[
+  {name:"Gin Clear",jp:"ジン・クリア",hex:"#fffef5"},
+  {name:"White Wine",jp:"白ワイン",hex:"#faf5e0"},
+  {name:"Pale Straw",jp:"淡い麦わら色",hex:"#f9efb9"},
+  {name:"Pale Gold",jp:"淡い金色",hex:"#f6e086"},
+  {name:"Corn",jp:"トウモロコシ色",hex:"#f1c94e"},
+  {name:"Yellow Gold",jp:"黄金色",hex:"#e4b22f"},
+  {name:"Old Gold",jp:"オールドゴールド",hex:"#c79425"},
+  {name:"Amber",jp:"琥珀色",hex:"#a86b17"},
+  {name:"Deep Gold",jp:"深い金色",hex:"#94640f"},
+  {name:"Sherry",jp:"シェリー",hex:"#864b0a"},
+  {name:"Deep Copper",jp:"深い銅色",hex:"#733b05"},
+  {name:"Burnished",jp:"磨かれた色",hex:"#633306"},
+  {name:"Oloroso Sherry",jp:"オロロソシェリー",hex:"#532907"},
+  {name:"Chestnut Muscat",jp:"マスカット栗色",hex:"#452106"},
+  {name:"Gold Brown",jp:"金茶色",hex:"#391b05"},
+  {name:"Polished Mahogany",jp:"磨かれたマホガニー",hex:"#301505"},
+  {name:"Mahogany",jp:"マホガニー",hex:"#271104"},
+  {name:"Brown Chocolate",jp:"茶色のチョコレート",hex:"#1f0d03"},
+  {name:"Old Cask",jp:"古樽色",hex:"#170903"},
+  {name:"Brown Sherry",jp:"茶色のシェリー",hex:"#0f0502"},
+  {name:"Black",jp:"黒",hex:"#070200"}
+];
+
+/* === Camera === */
+async function startCamera(){
+  try{
+    const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false});
+    stream=s; video.srcObject=s;
+    video.classList.remove('hidden');
+    await video.play();
+    return true;
+  }catch(e){
+    alert("カメラにアクセスできません。ブラウザの設定でカメラを許可してください。");
+    return false;
+  }
+}
+function stopCamera(){ if(stream) stream.getTracks().forEach(t=>t.stop()); video.classList.add('hidden'); }
+
+/* === 判定 === */
+function detectColor(){
+  if(!video.srcObject)return;
+  canvas.width=video.videoWidth||1;
+  canvas.height=video.videoHeight||1;
+  ctx.drawImage(video,0,0);
+  const d=ctx.getImageData(Math.floor(canvas.width/2),Math.floor(canvas.height/2),1,1).data;
+  const hex=rgbToHex(d[0],d[1],d[2]);
+  const nearest=getNearestAmber(hex);
+  result.innerHTML=`Detected Color: ${nearest.name} (${nearest.hex})<br><span style="font-size:1rem;opacity:.9;">判定結果：${nearest.jp}</span>`;
+
+  // 背景を判定色に固定
+  document.body.style.animation='none';
+  document.body.style.background=`radial-gradient(circle at center, ${nearest.hex} 0%, #120802 75%, #0a0402 100%)`;
+
+  // カメラ停止
+  stopCamera();
+  streaming=false;
+  cameraBtn.textContent="📷 再スタート";
+}
+
+/* === Utility === */
+function rgbToHex(r,g,b){return"#"+[r,g,b].map(x=>x.toString(16).padStart(2,"0")).join("");}
+function hexToRgb(hex){const v=hex.match(/\w\w/g).map(x=>parseInt(x,16));return{r:v[0],g:v[1],b:v[2]};}
+function getNearestAmber(hex){
+  const s=hexToRgb(hex);let best=amberPalette[0];let bestDist=Infinity;
+  amberPalette.forEach(c=>{
+    const t=hexToRgb(c.hex);
+    const d=(s.r-t.r)**2+(s.g-t.g)**2+(s.b-t.b)**2;
+    if(d<bestDist){bestDist=d;best=c;}
+  });
+  return best;
+}
+
+/* === Button Control === */
+cameraBtn.addEventListener('click',async()=>{
+  if(!streaming){
+    bar.classList.add('compact');
+    const ok=await startCamera();
+    if(ok){streaming=true;cameraBtn.textContent="🎨 判定する";}
+  }else{
+    detectColor();
+  }
+});
+
+/* === Tapでバー開閉 === */
+bar.addEventListener('click',()=>{bar.classList.toggle('compact');});
+</script>
+</body>
+</html>

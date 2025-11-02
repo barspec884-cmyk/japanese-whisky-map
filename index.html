@@ -21,15 +21,44 @@ html, body {
 }
 /* 覆いバー（起動時は全画面、カメラ起動で左にスライド） */
 #amberVerticalBar {
-  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-  display: flex; flex-direction: column; z-index: 1002;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  z-index: 1002;
   box-shadow: 0 8px 28px rgba(255,200,130,0.25);
-  transition: transform .6s ease-in-out; overflow-y: auto; cursor: pointer;
-  border-radius: 16px 16px 24px 24px; transform: translateX(0);
+  transition: transform .6s ease-in-out;
+  overflow-y: auto;
+  cursor: pointer;
+  border-radius: 16px 16px 24px 24px;
+  transform: translateX(0);
 }
-#amberVerticalBar.compact { transform: translateX(-100vw); pointer-events: none; opacity: .95; }
-#amberVerticalBar .segment { flex: 1; display: flex; align-items: center; justify-content: center; }
-#amberVerticalBar .segment span { font-size: .75rem; color: #fff; text-align: center; pointer-events: none; mix-blend-mode: difference; }
+
+/* ← compact時は左端に「つまみ」を少し残す */
+#amberVerticalBar.compact {
+  transform: translateX(-92vw);   /* ← スマホでも左端が少し見える */
+  pointer-events: auto;           /* ← タップを許可 */
+  opacity: .95;
+  box-shadow: 6px 0 14px rgba(0,0,0,0.3); /* ← 残り端を少し目立たせる */
+}
+
+/* 各セグメントと文字 */
+#amberVerticalBar .segment {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#amberVerticalBar .segment span {
+  font-size: .75rem;
+  color: #fff;
+  text-align: center;
+  pointer-events: none;
+  mix-blend-mode: difference;
+}
 
 #cameraBtn {
   position: fixed; top: 20px; left: 50%; transform: translateX(-50%);

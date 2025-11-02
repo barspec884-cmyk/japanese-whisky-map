@@ -1,0 +1,80 @@
+[
+  {
+    "title": "Five Major Whiskies — 世界五大ウイスキー",
+    "url": "five-major-whiskies.html",
+    "region": "Five Major",
+    "content": "世界の五大ウイスキー、スコッチ、アイリッシュ、アメリカン、カナディアン、ジャパニーズの概要を紹介します。"
+  },
+  {
+    "title": "Scotch Distilleries — スコッチ蒸溜所一覧",
+    "url": "scotch-index.html",
+    "region": "Scotch",
+    "content": "スコットランド全土の蒸溜所を地域別に紹介。スペイサイド、アイラ、ハイランド、ローランドなど。"
+  },
+  {
+    "title": "Speyside Distilleries — スペイサイド地方",
+    "url": "speyside-distillery.html",
+    "region": "Scotch",
+    "content": "グレンフィディック、グレンリベット、マッカランなどスペイサイド地方の名蒸溜所を紹介。"
+  },
+  {
+    "title": "Islay Distilleries — アイラ島蒸溜所",
+    "url": "islay-distillery.html",
+    "region": "Scotch",
+    "content": "アードベッグ、ラフロイグ、ラガヴーリン、ボウモアなどスモーキーなアイラモルトの聖地。"
+  },
+  {
+    "title": "Highland Distilleries — ハイランド地方",
+    "url": "highland-distillery.html",
+    "region": "Scotch",
+    "content": "グレンモーレンジィ、ダルモアなど、ハイランド地方の蒸溜所情報。"
+  },
+  {
+    "title": "Lowland Distilleries — ローランド地方",
+    "url": "lowland-distillery.html",
+    "region": "Scotch",
+    "content": "オーヘントッシャンなど、ライトで優しいローランドモルトの一覧。"
+  },
+  {
+    "title": "Campbeltown Distilleries — キャンベルタウン",
+    "url": "campbeltown-distillery.html",
+    "region": "Scotch",
+    "content": "スプリングバンク、グレンスコシアなど、かつて30以上の蒸溜所が並んだキャンベルタウンの今。"
+  },
+  {
+    "title": "Irish Distilleries — アイルランド蒸溜所",
+    "url": "irish-index.html",
+    "region": "Irish",
+    "content": "ジェムソン、ティーリングなど、アイルランドの伝統的なトリプル・ディスティレーションウイスキーを紹介。"
+  },
+  {
+    "title": "American Distilleries — アメリカ蒸溜所",
+    "url": "american-distillery.html",
+    "region": "American",
+    "content": "ジャックダニエル、メーカーズマークなど、ケンタッキー・バーボンとテネシーウイスキーを網羅。"
+  },
+  {
+    "title": "Canadian Distilleries — カナディアン蒸溜所",
+    "url": "canadian-distillery.html",
+    "region": "Canadian",
+    "content": "クラウンローヤル、カナディアンクラブなど、穏やかでブレンド主体のカナディアンウイスキーを紹介。"
+  },
+  {
+    "title": "Japanese Distilleries — 日本の蒸溜所",
+    "url": "japan-index.html",
+    "region": "Japanese",
+    "content": "山崎、白州、余市、秩父など、日本各地のクラフト蒸溜所を含むウイスキー文化の現在地。"
+  },
+  {
+    "title": "Independent Bottlers — ボトラーズ",
+    "url": "whisky_bottlers.html",
+    "region": "Bottlers",
+    "content": "アデルフィ、ダグラスレイン、シグナトリーなど独立系ボトラーズブランドの一覧。"
+  },
+  {
+    "title": "Other World Whiskies — 世界のその他のウイスキー",
+    "url": "others-distillery.html",
+    "region": "Others",
+    "content": "台湾のカバラン、インドのアムルット、オーストラリアのスターウォードなど、新興国の蒸溜所。"
+  }
+]

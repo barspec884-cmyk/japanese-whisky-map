@@ -1,0 +1,33 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World Whisky Map — Amber Palette</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+:root{--amber:#c7a97a;--ink:#f6f1e9;--bg1:#0f0e0d;--bg2:#1b1917}
+body{margin:0;background:radial-gradient(circle at top,var(--bg1),var(--bg2));color:var(--ink);font-family:"Noto Sans JP","Meiryo",sans-serif;height:100vh;display:flex;flex-direction:column}
+header{padding:10px;text-align:center;color:var(--amber);font-size:clamp(18px,4vw,22px);border-bottom:1px solid #333}
+#map{flex:1;border-top:1px solid #333}
+.leaflet-popup-content{text-align:center;font-size:14px;line-height:1.5}
+a{color:var(--amber)}
+</style></head><body>
+<header>🌍 World Whisky Map</header>
+<div id="map"></div>
+<script>
+const map=L.map('map',{zoomControl:false,worldCopyJump:true}).setView([25,10],2);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{minZoom:2,maxZoom:8,attribution:'&copy; OpenStreetMap'}).addTo(map);
+const countries=[
+ {country:"Scotland",lat:56.49,lng:-4.20,color:"#b78953",link:"scotland-map.html",samples:["Macallan","Laphroaig","Glenfiddich"]},
+ {country:"Ireland",lat:53.41,lng:-8.24,color:"#bfa470",link:"ireland-map.html",samples:["Jameson","Bushmills","Teeling"]},
+ {country:"USA",lat:38.0,lng:-96.0,color:"#c7a97a",link:"usa-map.html",samples:["Buffalo Trace","Maker’s Mark","Jack Daniel’s"]},
+ {country:"Canada",lat:56.13,lng:-106.35,color:"#d6bb83",link:"canada-map.html",samples:["Crown Royal","Forty Creek","Alberta Distillers"]},
+ {country:"Japan",lat:36.20,lng:138.25,color:"#deb97a",link:"japan-map.html",samples:["山崎","余市","秩父"]},
+ {country:"Taiwan",lat:23.70,lng:121.0,color:"#e0cfa1",link:"others-map.html",samples:["Kavalan"]},
+ {country:"India",lat:20.59,lng:78.96,color:"#e0cfa1",link:"others-map.html",samples:["Amrut"]}
+];
+const icon=c=>L.divIcon({className:"x",html:`<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20'><circle cx='10' cy='10' r='7' fill='${c}' stroke='${c}' stroke-width='2'/></svg>`,iconAnchor:[10,10],popupAnchor:[0,-8]});
+countries.forEach(c=>{
+  L.marker([c.lat,c.lng],{icon:icon(c.color)}).addTo(map)
+    .bindPopup(`<b>${c.country}</b><br><small>${c.samples.map(s=>"• "+s).join("<br>")}</small><br><a href="${c.link}">→ View Map</a>`);
+});
+</script></body></html>

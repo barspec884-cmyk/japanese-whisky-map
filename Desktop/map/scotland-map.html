@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scotland Whisky Map — Amber Palette</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+:root{--amber:#c7a97a;--ink:#f6f1e9;--bg1:#0f0e0d;--bg2:#1b1917}
+body{margin:0;background:radial-gradient(circle at top,var(--bg1),var(--bg2));color:var(--ink);font-family:"Noto Sans JP","Meiryo",sans-serif;height:100vh;display:flex;flex-direction:column}
+header{padding:10px;text-align:center;color:var(--amber);font-size:clamp(18px,4vw,22px);border-bottom:1px solid #333}
+header a{color:var(--amber);text-decoration:none}
+#map{flex:1;border-top:1px solid #333}
+.leaflet-popup-content{text-align:center;font-size:14px;line-height:1.5}
+</style></head><body>
+<header>🏴 Scotland Whisky Map<br><a href="world-map.html">← Back to World Map</a></header>
+<div id="map"></div>
+<script>
+const map=L.map('map',{zoomControl:false}).setView([57.0,-4.5],6);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{minZoom:5,maxZoom:10,attribution:'&copy; OpenStreetMap'}).addTo(map);
+const data=[
+ {name:"Macallan Distillery",area:"Speyside",lat:57.484,lng:-3.209,url:"https://www.themacallan.com",note:""},
+ {name:"Laphroaig Distillery",area:"Islay",lat:55.624,lng:-6.152,url:"https://www.laphroaig.com",note:""},
+ {name:"Glenfiddich Distillery",area:"Speyside",lat:57.454,lng:-3.128,url:"https://www.glenfiddich.com",note:""},
+ {name:"Highland Park",area:"Orkney (Islands)",lat:58.984,lng:-2.958,url:"https://www.highlandparkwhisky.com",note:""}
+];
+const icon=c=>L.divIcon({className:"x",html:`<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20'><circle cx='10' cy='10' r='7' fill='${c}' stroke='${c}' stroke-width='2'/></svg>`,iconAnchor:[10,10],popupAnchor:[0,-8]});
+data.forEach(d=>{
+  const color=d.url?"#c7a97a":"#4a90e2";
+  L.marker([d.lat,d.lng],{icon:icon(color)}).addTo(map)
+   .bindPopup(`<b>${d.name}</b><br><small>${d.area}</small><br><a href="${d.url}" target="_blank" style="color:var(--amber)">→ Official</a>`);
+});
+</script></body></html>
